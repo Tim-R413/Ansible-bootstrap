@@ -4,7 +4,7 @@ admin_user: ansible_admin
 
 admin_group: sudo
 
-ansible_pull_repo: ""
+ansible_pull_repo: "https://github.com/Tim-R413/Ansible-bootstrap.git"
 
 managed_service: ssh
 
