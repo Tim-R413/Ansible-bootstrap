@@ -13,7 +13,7 @@
 
     - name: install packages and keep them updated
       ansible.builtin.package:
-        name: "{{ package }}"
+        name: "{{ packages }}"
         state: latest 
 
     - name: set the system timezone 
