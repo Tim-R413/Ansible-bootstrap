@@ -45,7 +45,7 @@
         content: |
           *********
           {{ ansible_facts['hostname'] }} is managed by ansible-pull
-          {{ ansible_facts['distibution'] }} {{ ansible_facts['distribution_version'] }}
+          {{ ansible_facts['distibrution'] }} {{ ansible_facts['distribution_version'] }}
           Last applied: {{ ansible_date_time.iso8601 }}
           *********
         dest: /etc/motd
