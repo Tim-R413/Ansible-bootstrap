@@ -2,7 +2,7 @@
 
 admin_user: ansible_admin
 
-admin_group: sudo
+admin_group: wheel
 
 ansible_pull_repo: "https://github.com/Tim-R413/Ansible-bootstrap.git"
 
