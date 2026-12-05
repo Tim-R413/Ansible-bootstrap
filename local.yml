@@ -9,7 +9,7 @@
    - vars/main.yml
 
 
-   tasks:
+  tasks:
 
     - name: install packages and keep them updated
       ansible.builtin.package:
