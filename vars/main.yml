@@ -12,6 +12,7 @@ packages:
   - curl 
   - tmux
   - vim 
-  - wget 
+  - wget
+  - git
 
 system_timezone: America/New_York
