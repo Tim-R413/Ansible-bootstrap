@@ -1,0 +1,7 @@
+---
+
+- name: Ensure a service is enabled and running 
+  ansible.builtin.service:
+    name: "{{ managed_service }}"
+    state: started
+    enabled: true 

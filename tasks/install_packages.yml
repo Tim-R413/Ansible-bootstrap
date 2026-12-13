@@ -1,0 +1,6 @@
+--- 
+
+- name: install packages and keep them updated
+  ansible.builtin.package:
+    name: "{{ packages }}"
+    state: latest 

@@ -12,59 +12,20 @@
   tasks:
 
     - name: install packages and keep them updated
-      ansible.builtin.package:
-        name: "{{ packages }}"
-        state: latest 
+      ansible.builtin.import_tasks: tasks/install_packages.yml
 
     - name: set the system timezone 
-      ansible.builtin.file:
-        src: "/usr/share/zoneinfo/{{ system_timezone }}"
-        dest: /etc/localtime
-        state: link
-        force: true 
+      ansible.builtin.import_tasks: tasks/timezone.yml
 
-    - name: Create the admin user
-      ansible.builtin.user:
-        name: "{{ admin_user }}"
-        groups: "{{ admin_group }}"
-        append: true 
-        shell: /bin/bash
-        create_home: true 
+    - name: vonfigure admin user and group 
+      ansible.builtin.import_tasks: tasks/user.yml
 
-    - name: Allow the admin group access to sudo without a password 
-      ansible.builtin.copy:
-        content: "%{{ admin_group }} ALL=(ALL) NOPASSWD: ALL\n"
-        dest: /etc/sudoers.d/99-ansible
-        owner: root 
-        group: root
-        mode: "0440"
-        validate: "visudo -cf %s"
+    - name: write a notification message 
+      ansible.builtin.import_tasks: tasks/notice_message.yml
 
-    - name: Write a notification message 
-      ansible.builtin.copy:
-        content: |
-          *********
-          {{ ansible_facts['hostname'] }} is managed by ansible-pull
-          {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
-          Last applied: {{ ansible_date_time.iso8601 }}
-          *********
-        dest: /etc/motd
-        owner: root
-        group: root
-        mode: "0644"
+    - name: ensure services are running 
+      ansible.builtin.import_tasks: tasks/check_services.yml
 
-    - name: Ensure a service is enabled and running 
-      ansible.builtin.service:
-        name: "{{ managed_service }}"
-        state: started
-        enabled: true 
-
-    - name: scheule ansible-pull to run every hour 
-      ansible.builtin.cron:
-        name: ansible-pull
-        user: root
-        hour: "*/1"
-        job: "/usr/bin/ansible-pull -o -U {{ ansible_pull_repo }} >> /var/log/ansible-pull.log"
-        cron_file: ansible-pull
-        
+    - name: run ansible scheduled jobs 
+      ansible.builtin.import_tasks: tasks/cron_jobs.yml
         

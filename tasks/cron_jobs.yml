@@ -1,0 +1,10 @@
+---
+
+- name: scheule ansible-pull to run every hour 
+  ansible.builtin.cron:
+    name: ansible-pull
+    user: root
+    hour: "*/1"
+    job: "/usr/bin/ansible-pull -o -U {{ ansible_pull_repo }} >> /var/log/ansible-pull.log"
+    cron_file: ansible-pull
+    
