@@ -4,17 +4,17 @@
 
 - name: Create the admin user
   ansible.builtin.user:
-  name: "{{ admin_user }}"
-  groups: "{{ admin_group }}"
-  append: true 
-  shell: /bin/bash
-  create_home: true 
+    name: "{{ admin_user }}"
+    groups: "{{ admin_group }}"
+    append: true 
+    shell: /bin/bash
+    create_home: true 
 
 - name: Allow the admin group access to sudo without a password 
   ansible.builtin.copy:
-  content: "%{{ admin_group }} ALL=(ALL) NOPASSWD: ALL\n"
-  dest: /etc/sudoers.d/99-ansible
-  owner: root 
-  group: root
-  mode: "0440"
-  validate: "visudo -cf %s"
+    content: "%{{ admin_group }} ALL=(ALL) NOPASSWD: ALL\n"
+    dest: /etc/sudoers.d/99-ansible
+    owner: root 
+    group: root
+    mode: "0440"
+    validate: "visudo -cf %s"

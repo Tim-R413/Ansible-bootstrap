@@ -2,7 +2,7 @@
 
 - name: set the system timezone 
   ansible.builtin.file:
-  src: "/usr/share/zoneinfo/{{ system_timezone }}"
-  dest: /etc/localtime
-  state: link
-  force: true 
+    src: "/usr/share/zoneinfo/{{ system_timezone }}"
+    dest: /etc/localtime
+    state: link
+    force: true 
